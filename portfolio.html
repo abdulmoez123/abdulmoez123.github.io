@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abdul Moez | Front-End & Full Stack Developer</title>
+<meta name="claude:search" content="Personal portfolio of Abdul Moez, a software engineer and full stack developer. Bold geometric hero, three featured projects (AI HR platform, AI content detector, hair salon booking system), skills and contact. Colorful Bauhaus-style shapes on a soft lilac background, like a developer portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ===== COLORS: edit these to restyle everything ===== */
+  :root {
+    --bg: #ece9f7;
+    --surface: #ffffff;
+    --ink: #1b1a3a;
+    --muted: #55527a;
+    --blue: #3b3bf0;
+    --coral: #ff6b8a;
+    --sun: #ffd23f;
+    color-scheme: light;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14132b; --surface: #1f1e42; --ink: #ece9f7; --muted: #aaa7d1;
+      color-scheme: dark;
+    }
+  }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); scroll-behavior: smooth; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: "DM Sans", system-ui, Arial, sans-serif;
+    font-size: 1.05rem; line-height: 1.65;
+  }
+  h1, h2, h3, .brand { font-family: "Bricolage Grotesque", "Arial Black", Arial, sans-serif; line-height: 1.05; }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* ===== MENU ===== */
+  header .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 22px; padding-bottom: 22px; flex-wrap: wrap; gap: 10px; }
+  .brand { font-weight: 800; font-size: 1.3rem; text-decoration: none; }
+  nav a { margin-left: 22px; text-decoration: none; font-weight: 500; color: var(--muted); }
+  nav a:hover { color: var(--blue); }
+
+  /* ===== HERO ===== */
+  .hero .wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; padding-top: 48px; padding-bottom: 72px; }
+  .hero h1 { font-size: clamp(3rem, 9vw, 6.2rem); font-weight: 800; letter-spacing: -0.03em; }
+  .hero h1 span { color: var(--blue); text-shadow: 1px 1px 0 #2727b8, 2px 2px 0 #2727b8, 3px 3px 0 #2727b8, 4px 4px 0 #2727b8, 5px 5px 0 #2727b8, 6px 6px 16px rgba(27,26,58,.35); }
+  .hero p { max-width: 40ch; margin-top: 22px; color: var(--muted); font-size: 1.2rem; }
+  .btns { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 14px 26px; border-radius: 999px; font-weight: 500; text-decoration: none; transition: transform .15s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary { background: var(--blue); color: #fff; }
+  .btn.ghost { border: 2px solid var(--ink); }
+
+  /* geometric art (pure CSS) */
+  .art { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; aspect-ratio: 1; max-width: 380px; width: 100%; justify-self: center; transform-style: preserve-3d; transform: perspective(900px) rotateX(var(--rx,10deg)) rotateY(var(--ry,-14deg)); transition: transform .15s ease-out; }
+  .art div { min-height: 0; box-shadow: 0 26px 28px -12px rgba(27,26,58,.4); }
+  @keyframes bob { 0%,100% { transform: translateZ(80px) translateY(0); } 50% { transform: translateZ(100px) translateY(-12px); } }
+  @keyframes bob2 { 0%,100% { transform: translateZ(50px) translateY(0); } 50% { transform: translateZ(70px) translateY(10px); } }
+  .a1 { background: linear-gradient(135deg, #7a7aff, var(--blue)); border-radius: 100% 0 0 0; transform: translateZ(30px); }
+  .a2 { background: radial-gradient(circle at 30% 28%, #fff7c9, var(--sun) 45%, #e0a800); border-radius: 50%; animation: bob 4s ease-in-out infinite; }
+  .a3 { background: linear-gradient(45deg, #ff4f78, #ff9bb0); border-radius: 0 0 0 100%; transform: translateZ(20px); }
+  .a4 { background: var(--ink); border-radius: 0 100% 0 0; animation: bob2 5s ease-in-out infinite; }
+
+  /* ===== SECTIONS ===== */
+  section { padding: 72px 0; }
+  h2 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 36px; }
+
+  /* ===== WORK ===== */
+  .work { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+  .project { position: relative; background: var(--surface); border-radius: 22px; overflow: hidden; text-decoration: none; display: block; transform: perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition: transform .15s ease-out, box-shadow .2s; }
+  .project::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .2s; background: radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.4), transparent 55%); }
+  .project:hover::after { opacity: 1; }
+  .project:hover { box-shadow: 0 34px 50px -22px rgba(27,26,58,.5); }
+  .project:nth-child(1) { grid-column: span 4; }
+  .project:nth-child(2) { grid-column: span 2; }
+  .project:nth-child(3) { grid-column: span 6; display: grid; grid-template-columns: 1fr 1fr; }
+  .thumb { min-height: 200px; display: flex; align-items: center; justify-content: center; gap: 14px; }
+  .p1 { background: var(--blue); }
+  .p2 { background: var(--coral); }
+  .p3 { background: var(--sun); min-height: 240px; }
+  .thumb i { display: block; width: 70px; height: 70px; background: rgba(255,255,255,.9); box-shadow: 0 14px 18px -6px rgba(27,26,58,.35); transform: translate(calc(var(--px,0) * 16px), calc(var(--py,0) * 16px)); transition: transform .15s ease-out; }
+  .p1 i:nth-child(1) { border-radius: 50%; } .p1 i:nth-child(2) { border-radius: 0 100% 0 0; } .p1 i:nth-child(3) { border-radius: 12px; }
+  .p2 i { border-radius: 100% 0 0 0; } .p2 i:nth-child(2) { display: none; } .p2 i:nth-child(3) { display: none; }
+  .p3 i { background: var(--ink); } .p3 i:nth-child(1) { border-radius: 50%; } .p3 i:nth-child(2) { border-radius: 0 0 100% 0; } .p3 i:nth-child(3) { width: 24px; border-radius: 12px; height: 110px; }
+  .info { padding: 24px 26px 28px; }
+  .info h3 { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
+  .info p { color: var(--muted); }
+  .tags { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .tags span { font-size: .85rem; padding: 4px 12px; border-radius: 999px; background: var(--bg); color: var(--muted); }
+
+  /* ===== ABOUT ===== */
+  .about { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; }
+  .about p + p { margin-top: 16px; }
+  .skills { display: flex; flex-wrap: wrap; gap: 10px; align-content: flex-start; }
+  .skills span { padding: 10px 18px; border-radius: 999px; background: var(--surface); font-weight: 500; transition: transform .2s, box-shadow .2s; }
+  .skills span:hover { transform: translateY(-5px) rotate(-3deg); box-shadow: 0 14px 18px -8px rgba(27,26,58,.4); }
+  .skills span:nth-child(3n+1) { background: var(--blue); color: #fff; }
+  .skills span:nth-child(3n+2) { background: var(--sun); color: #1b1a3a; }
+
+  /* ===== CONTACT ===== */
+  .contact { background: var(--blue); color: #fff; border-radius: 32px; padding: 56px 40px; text-align: center; }
+  .contact h2 { margin-bottom: 14px; }
+  .contact p { max-width: 40ch; margin: 0 auto 26px; opacity: .92; }
+  .contact .btn { background: #fff; color: #1b1a3a; margin: 4px; }
+  footer { text-align: center; padding: 36px 24px 48px; color: var(--muted); font-size: .95rem; }
+
+  /* ===== PHONE ===== */
+  @media (max-width: 760px) {
+    .hero .wrap, .about { grid-template-columns: 1fr; }
+    .project:nth-child(n) { grid-column: span 6; }
+    .project:nth-child(3) { grid-template-columns: 1fr; }
+    nav a { margin: 0 14px 0 0; }
+    .contact { padding: 44px 22px; }
+  }
+  a:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<!-- ===== MENU ===== -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">Abdul Moez</a>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Hi, I’m <span>Abdul Moez.</span></h1>
+      <p>Software engineer and full stack developer in Islamabad, turning bold ideas into fast, beautiful web apps and AI-powered products.</p>
+      <div class="btns">
+        <a class="btn primary" href="#work">See my work</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <div class="a1"></div><div class="a2"></div><div class="a3"></div><div class="a4"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== WORK: copy a whole <a class="project"> block to add a project ===== -->
+<section id="work">
+  <div class="wrap">
+    <h2>Selected work</h2>
+    <div class="work">
+
+      <a class="project" href="#work">
+        <div class="thumb p1"><i></i><i></i><i></i></div>
+        <div class="info">
+          <h3>NeuralHR: AI-Powered HR Platform</h3>
+          <p>An HR platform that screens and ranks resumes against job requirements, evaluates employee performance with deep learning, runs AI interviews with GPT-4o-mini, and answers HR questions through a chatbot.</p>
+          <div class="tags"><span>Python</span><span>NLP</span><span>TensorFlow</span><span>React</span><span>Django</span></div>
+        </div>
+      </a>
+
+      <a class="project" href="#work">
+        <div class="thumb p2"><i></i><i></i><i></i></div>
+        <div class="info">
+          <h3>AI Content Detector</h3>
+          <p>A hybrid system that detects AI-generated text and images using NLP and image recognition.</p>
+          <div class="tags"><span>Python</span><span>OpenCV</span></div>
+        </div>
+      </a>
+
+      <a class="project" href="#work">
+        <div class="thumb p3"><i></i><i></i><i></i></div>
+        <div class="info">
+          <h3>Hair Salon Booking System</h3>
+          <p>A web app that lets customers browse salon services, check live availability and book appointments online in a few clicks. Salon staff get simple tools to manage services, schedules, customer bookings and appointment status, so the whole day runs smoothly.</p>
+          <div class="tags"><span>Web App</span><span>Booking</span><span>Scheduling</span></div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="wrap">
+    <h2>About me</h2>
+    <div class="about">
+      <div>
+        <p>I’m a software engineer with a BS in Software Engineering from COMSATS University Islamabad. I work at the intersection of AI and the web, building intelligent, user-friendly software that solves real problems and makes everyday work simpler.</p>
+        <p>I care about clean code and thoughtful design, and I love turning complex ideas into fast, intuitive experiences that people enjoy using. I’m now looking for a role where I can keep learning, ship real products and grow alongside a great team.</p>
+      </div>
+      <div class="skills">
+        <span>Python</span><span>Java</span><span>C/C++</span><span>React.js</span><span>Node.js</span><span>JavaScript</span><span>HTML &amp; CSS</span><span>SQL</span><span>MongoDB</span><span>Agile &amp; Scrum</span><span>Jira</span><span>English &amp; Urdu</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <h2>Let’s work together</h2>
+      <p>Have a project or opportunity in mind? Send me a message and I will reply soon.</p>
+      <a class="btn" href="mailto:moiz15690@gmail.com">moiz15690@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>© 2026 Abdul Moez. Islamabad, Pakistan.</footer>
+
+<script>
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var hero = document.querySelector('.hero'), art = document.querySelector('.art');
+  if (hero && art) {
+    hero.addEventListener('mousemove', function (e) {
+      var r = hero.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      art.style.setProperty('--ry', (x * 30) + 'deg');
+      art.style.setProperty('--rx', (-y * 30) + 'deg');
+    });
+    hero.addEventListener('mouseleave', function () {
+      art.style.removeProperty('--rx'); art.style.removeProperty('--ry');
+    });
+  }
+  document.querySelectorAll('.project').forEach(function (c) {
+    c.addEventListener('mousemove', function (e) {
+      var r = c.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty('--ry', ((x - 0.5) * 10) + 'deg');
+      c.style.setProperty('--rx', ((0.5 - y) * 10) + 'deg');
+      c.style.setProperty('--mx', (x * 100) + '%');
+      c.style.setProperty('--my', (y * 100) + '%');
+      c.style.setProperty('--px', (x - 0.5) * 2);
+      c.style.setProperty('--py', (y - 0.5) * 2);
+    });
+    c.addEventListener('mouseleave', function () {
+      ['--rx', '--ry', '--px', '--py'].forEach(function (p) { c.style.removeProperty(p); });
+    });
+  });
+})();
+</script>
+</body>
+</html>
